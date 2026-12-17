@@ -8,7 +8,7 @@ The goal was not a polished spec. It was to see whether a BA workflow with an AI
 
 **One chain, end to end.** The head of support said a refund counts as stuck if the money has not arrived within 3 working days and nothing is wrong on our side ([transcript, T11](elicitation/2026-12-09_support_stuck_refunds.md)). That became rule BR-19 in the [product context](context/product_context.md), then check RC-12 in the [reconciliation plan](data/recon_plan_refund.md), then the status `stuck` in the reconciliation mart. Today a passenger has to complain before support notices a stuck refund; with this check the data catches it first.
 
-> **Framing.** This is a test product, not client work. I played the client roles (product owner, head of support) from six years of experience in bus travel tech, so the domain edge cases are realistic. Nothing here comes from an employer or a client. This repository is an English translation of all lab artifacts; IDs, statuses and structure are the same as in the original. The lab ran from 4 to 17 December 2026.
+> **Framing.** This is a test product, not client work. I played the client roles (product owner, head of support) from six years of experience in bus travel tech, so the domain edge cases are realistic. Nothing here comes from an employer or a client. This repository is an English translation of all lab artifacts; IDs, statuses and structure are the same as in the original. Story letters follow the Ukrainian alphabet in order (А, Б, В, Г, Д, Е, Ж, З → A to H), so story Д in the original is story E here. The lab ran from 4 to 17 December 2026.
 
 ## What is in the repo
 
@@ -23,7 +23,7 @@ The goal was not a polished spec. It was to see whether a BA workflow with an AI
 | `data/` | data BA part: source-to-target mapping and reconciliation plan | [recon_plan_refund.md](data/recon_plan_refund.md) |
 | `eval/` | how agent behaviour is controlled: changelog and a skill test | [results.md](eval/elicitation-analysis/results.md) |
 | `.claude/skills/` | 7 skills, one per BA activity | see below |
-| `lab_log.md` | what was done at each stage and what I learned | [lab_log.md](lab_log.md) |
+| `lab_log.md` | what was done at each stage and how long it took | [lab_log.md](lab_log.md) |
 
 ## The workflow
 
