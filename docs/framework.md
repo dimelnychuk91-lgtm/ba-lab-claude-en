@@ -31,6 +31,7 @@ AI does not write requirements from scratch. It works with context files where e
 | AC validation | story with AC | a list of edits, not rewritten text | decides what to accept | `ac-validation` |
 | S2T | description of sources | field → field with a rule and the rule's source | checks | `s2t`, **added in the lab** |
 | Reconciliation plan | S2T, keys | checks at 5 levels with thresholds and SQL | checks | `recon-plan`, **added in the lab** |
+| Change impact analysis | a new client answer | what to change, what to ask, what is missing | decides what to apply | `change-impact`, **added in the lab** |
 
 Why the validator returns a list of edits: otherwise the human does not see what exactly changed and stops checking.
 

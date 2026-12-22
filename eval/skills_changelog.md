@@ -21,6 +21,7 @@ Source: the git history of this folder, `lab_log.md` and the skills themselves.
 | 10 | decomposition | 0.1 | the manual decomposition did not show that nothing covers FR-07 and BR-20 | human | rule 2: a "rule → story" coverage map with ⚠️ on uncovered rules | in the run on EP-02 the map found a gap in the already closed EP-01 (BR-03, BR-04) |
 | 11 | ac-ears | 0.2 | the AC for story E said "the system checks the terms", although the context does not say who checks: the system or the operator. The validator found it | agent | rule 8: do not assign an action to the system if the context does not say who performs it; this is TBD with a question | added 17.12 after validation. At the AC review the PO confirmed that the system checks (FR-26): the guess turned out right, but without a source. The rule stays, because it is about the source, not the content |
 | 12 | skill test | | in the test of 17.12 the agents saw the metrics and a hint about roles, although it was described as a "clean context" | agent (Claude, who built the test) | before a run, ask the model to list everything it can see; after a run, check the logs | the test was repeated on 22.12 in isolation, one conclusion was refuted |
+| 13 | change-impact | 0.2 | the 0.1 answer was complete, but a careful check would take at least half an hour | agent | search fully, write briefly: up to 3500 characters, exact quotes, places grouped under the question that decides them | the answer is 2.4 times shorter, a script checks the quotes; one useful warning was lost |
 
 ## What this shows
 
