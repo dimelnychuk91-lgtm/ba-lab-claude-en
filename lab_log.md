@@ -16,3 +16,5 @@ Time spent on each stage, so that after 10 days the time per epic can be calcula
 | 17.12 | 4 | AC review with the PO: of the validator's 13 edits, 10 accepted, for 3 an answer was given instead of a question; Q-41–Q-44 closed, FR-23–FR-27, FR-16 clarified, Product Context 1.4 | |
 | 17.12 | 5 | Data Context (3 sources, keys, DQ-01–07, classification), skills s2t 0.1 and recon-plan 0.1, run: S2T of the reconciliation mart (22 fields, 4 dictionaries), reconciliation plan (13 checks at 5 levels, SQL) | |
 | 17.12 | eval | "Mistake → rule" log (11 rows), elicitation-analysis test: 12 cases, without the skill / 0.2 / 0.4, 2 runs each, blind scoring | |
+| 22.12 | 2 | Answers to open questions: BR-08 and BR-20 clarified, FR-28 new, Q-30 and Q-31 closed, Q-29 partly, Product Context 1.5; TBD removed from AC-6 of both stories | |
+| 22.12 | eval | A mistake found in the test of 17.12: the agents saw extra context. The test was repeated in isolation on Opus 5.5 and Opus 5.6, 12 runs, two graders | |

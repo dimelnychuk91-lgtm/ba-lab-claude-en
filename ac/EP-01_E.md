@@ -21,7 +21,7 @@ Rules: FR-02, FR-04, FR-16, BR-07, BR-08, FR-17, FR-18, FR-21, FR-26, FR-27
 
 **Boundaries**
 
-- AC-6. When an operator creates a request, the system shall automatically check the terms from the ticket: the standard 1-hour boundary or the individual carrier deadline. *(BR-07, BR-08, BR-12, FR-26)* `TBD`: Q-31.
+- AC-6. When an operator creates a request, the system shall automatically check the terms from the ticket: the standard 1-hour boundary or the individual carrier deadline. *(BR-07, BR-08, BR-12, FR-26)*
 
 **Unwanted behaviour**
 
@@ -33,7 +33,6 @@ Rules: FR-02, FR-04, FR-16, BR-07, BR-08, FR-17, FR-18, FR-21, FR-26, FR-27
 
 | ID | Question | AC | Addressee |
 |---|---|---|---|
-| Q-31 | Are individual deadlines also counted from the boarding stop? (existing) | AC-6 | Carrier curator |
 | Q-35 | Can Level 1 create a request when the terms are violated, and who gives the approval? (existing) | AC-8 | Head of Support |
 
 ## Edits to the decomposition

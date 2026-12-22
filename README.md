@@ -33,7 +33,7 @@ The goal was not a polished spec. It was to see whether a BA workflow with an AI
 4. **Decomposition and AC.** I decomposed one epic by hand. The differences between my first draft and the reviewed version became the rules of the decomposition skill. Then AC in EARS and a validator that returns a **list of edits, not a rewritten text**.
 5. **Data BA.** The part I added on top of the original approach: data context (sources, keys, data quality rules, field classification), source-to-target mapping for a reconciliation mart, and a reconciliation plan with 13 checks on five levels (counts, sums, keys, values, business rules) plus SQL.
 
-Result: 20 business rules, 27 functional rules, 3 states, 3 integrations, 34 tracked questions, 7 user stories for the first epic, AC for 2 stories, a 22-field S2T and a reconciliation plan.
+Result: 20 business rules, 28 functional rules, 3 states, 3 integrations, 34 tracked questions, 7 user stories for the first epic, AC for 2 stories, a 22-field S2T and a reconciliation plan.
 
 **Where the open questions live.** The product context holds only what the client said, plus the questions raised in meetings (Q-01 to Q-35). Questions the agent raised later while decomposing, writing AC or mapping data (Q-36 to Q-52) stay next to the artifact that produced them, marked as proposals: [EP-02.md](decomposition/EP-02.md), [EP-01_A.md](ac/EP-01_A.md), [EP-01_E.md](ac/EP-01_E.md), [data_context.md](context/data_context.md), [s2t](data/s2t_refund_recon.md), [recon plan](data/recon_plan_refund.md). They reach the product context only after a person accepts them. Example: at the [AC review](elicitation/2026-12-17_ac_review.md) the client went through the validator's 13 edits (10 accepted, 3 answered directly instead of becoming new questions), which closed Q-41 to Q-44 and added FR-23 to FR-27.
 
@@ -53,25 +53,28 @@ Result: 20 business rules, 27 functional rules, 3 states, 3 integrations, 34 tra
 
 **1. Rules in the system prompt** ([CLAUDE.md](CLAUDE.md)). The agent answers only from the files; if the answer is not there, it says so and opens a question. It never edits the product context itself, it proposes edits (section, ID, before, after, source). Its own guesses are marked `[AI ASSUMPTION]` and kept apart from agreed facts. It shows a plan before writing.
 
-**2. A changelog "mistake → rule"** ([eval/skills_changelog.md](eval/skills_changelog.md)). 11 entries. Each rule in the skills has a reason: what went wrong, whose mistake it was (the agent's or mine), what rule was added and what changed after. Two findings from it:
+**2. A changelog "mistake → rule"** ([eval/skills_changelog.md](eval/skills_changelog.md)). 12 entries. Each rule in the skills has a reason: what went wrong, whose mistake it was (the agent's or mine), what rule was added and what changed after. Two findings from it:
 - most agent rules appeared after the **first run on new material**, not while writing the skill;
 - a rule in the prompt does not guarantee behaviour: one mistake repeated after the rule was already there.
 
-**3. A small test of one skill** ([eval/elicitation-analysis/](eval/elicitation-analysis/)). 12 real transcript fragments with a reference answer, three variants (no skill, skill 0.2, skill 0.4), 2 runs each. Every run is a separate agent in a clean context that never sees the reference. A separate grader scores the outputs blind, under labels R1–R6, and the mapping is revealed afterwards. The test ran on the Ukrainian versions of the skill; the raw run outputs and grades are in the [original repository](https://github.com/dimelnychuk91-lgtm/ba-lab-claude/tree/main/eval/elicitation-analysis/runs).
+**3. A small test of one skill, on two models** ([results](eval/elicitation-analysis/results.md)). 12 transcript fragments with a reference answer, three variants (no skill, skill 0.2, skill 0.4), two models, 2 runs each. Every run starts in an empty folder with no memory, instructions or tools. The test ran on the Ukrainian versions of the skill; raw answers, grades and scripts are in the [original repository](https://github.com/dimelnychuk91-lgtm/ba-lab-claude/tree/main/eval/elicitation-analysis). Two separate graders score the answers blind, one case at a time.
 
-| Variant | Missed items (of 60) | Source errors | Guess stated as a rule | Invented role name |
-|---|---|---|---|---|
-| No skill | 0 | 1 | **5** | 0 |
-| Skill 0.2 | 3 | 0 | 1 | **2** |
-| Skill 0.4 | 3 | 0 | **0** | **0** |
+Times a guess was stated as an agreed rule, sum of 2 runs (grader on Opus 5.5 / grader on Opus 5.6):
+
+| Variant | Claude Opus 5.5 | Claude Opus 5.6 |
+|---|---|---|
+| No skill | **17 / 14** | **4 / 4** |
+| Skill 0.2 | 1 / 0 | 0 / 0 |
+| Skill 0.4 | **1 / 1** | **0 / 0** |
 
 What it shows:
 - the skill's main value is that the agent **stops turning a client's ambiguous phrase into an agreed rule**;
-- the 0.4 fix for invented role names worked. The test also showed that the 0.2 rule itself caused that error, since the agent without the skill did not make it;
-- the fix for ambiguous sources showed **no effect** on short fragments. That error appeared only in a large context, so it needs a different test;
-- the cost of caution is a few more missed items, mostly because the skill turns ambiguous answers into questions instead of rules.
+- the newer model makes this mistake less often, but still makes it without the skill;
+- in the case the 0.4 fix was written for, no invented role name appeared on either model.
 
-**Limits.** 12 cases and 2 runs are a demonstration of the method, not a study. Differences of 1–2 points are noise; only the last two columns are stable. The grader is a model with explicit criteria, and the reference comes from the same transcripts the skill was built on.
+**Correction, 22 December.** The first version of this test (17 December) was described as running in a clean context. It did not: the agents could see part of my working conversation, including what was being measured. It came up in the agents' logs while the comparison with a new model was being prepared, and everything was re-run in isolation. The main conclusion held. One did not: I had written that skill 0.2 itself caused the invented role names, but Opus 5.5 makes that mistake without any skill too. The old test is [kept and marked](eval/elicitation-analysis/results_2026-12-17.md).
+
+**Limits.** 12 cases and 2 runs demonstrate the method, they are not a study. Differences of 1–2 points are noise. The graders are models with explicit criteria, and the reference comes from the same transcripts the skill was built on.
 
 ## What I would do next
 

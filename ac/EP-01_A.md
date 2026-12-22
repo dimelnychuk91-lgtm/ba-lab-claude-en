@@ -21,7 +21,7 @@ Rules: BR-01, FR-02, FR-20, BR-07, BR-08, FR-17, FR-18, FR-21, FR-23, FR-24, FR-
 **Boundaries**
 
 - AC-5. Where the ticket has no individual terms, the system shall allow a refund request if 1 hour or more is left before departure from the boarding stop. *(BR-07)*
-- AC-6. Where the ticket records an individual carrier deadline (24 or 48 hours), the system shall check whether a refund is possible against it, not against the standard 1 hour. *(BR-08, BR-12)* `TBD`: from which stop the individual deadline is counted, Q-31.
+- AC-6. Where the ticket records an individual carrier deadline (24 or 48 hours), the system shall check whether a refund is possible against this deadline counted from the boarding stop, not against the standard 1 hour. *(BR-08, BR-12)*
 - AC-12. The system shall calculate the refund boundaries from AC-5–AC-8 in the time zone of the departure point. *(FR-23)*
 
 **Unwanted behaviour**
@@ -35,7 +35,6 @@ Rules: BR-01, FR-02, FR-20, BR-07, BR-08, FR-17, FR-18, FR-21, FR-23, FR-24, FR-
 
 | ID | Question | AC | Addressee |
 |---|---|---|---|
-| Q-31 | Are individual deadlines also counted from the boarding stop? (existing) | AC-6 | Carrier curator |
 | Q-39 | Can a ticket that is already "cancellation request" or "cancelled" be selected for a refund? (from validation) | new unwanted AC | Product Owner |
 | Q-40 | What does the passenger see in the personal account if the trip was cancelled by the carrier? (from validation) | new unwanted AC | Product Owner |
 

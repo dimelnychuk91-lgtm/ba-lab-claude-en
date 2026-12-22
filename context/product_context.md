@@ -6,7 +6,7 @@
 > Rule 2: only Dmytro makes edits. Claude proposes: section, ID, before, after, source.
 > Statuses: `agreed` · `TBD` · `conflict` · `retired`.
 
-**Version:** 1.4 (17.12). Sources: `elicitation/2026-12-08_wbs_review.md` (T1–T26), `elicitation/2026-12-09_support_stuck_refunds.md` (T1–T12), `elicitation/2026-12-09_po_meeting.md` (T1–T11), `elicitation/2026-12-17_ac_review.md` (T1–T6).
+**Version:** 1.5 (22.12). Sources: `elicitation/2026-12-08_wbs_review.md` (T1–T26), `elicitation/2026-12-09_support_stuck_refunds.md` (T1–T12), `elicitation/2026-12-09_po_meeting.md` (T1–T11), `elicitation/2026-12-17_ac_review.md` (T1–T6), `elicitation/2026-12-22_open_questions.md` (T1–T4).
 WBS agreed by Dmytro on 09.12.
 
 ---
@@ -73,7 +73,7 @@ WBS agreed by Dmytro on 09.12.
 | FR-02 | A voluntary refund can be submitted in the personal account or through support | agreed | transcript 08.12, T6 |
 | FR-03 | After the refund is processed, the passenger gets a notification from the marketplace; a separate notification comes from the bank | agreed | transcript 08.12, T8 |
 | BR-07 | By default, a voluntary refund is possible no later than 1 hour before departure from the stop where the passenger boards | agreed | transcript 08.12, T9; PO transcript 09.12, T3 |
-| BR-08 | A carrier may have individual refund terms: a different deadline (24 or 48 hours before) and a different withholding percentage. These are mostly seasonal carriers (resorts, seaside, transfers) | agreed | transcript 08.12, T9, T11 |
+| BR-08 | A carrier may have individual refund terms: a different deadline (24 or 48 hours before) and a different withholding percentage. The deadline is counted from the stop where the passenger boards, the same as the standard one (BR-07). These are mostly seasonal carriers (resorts, seaside, transfers) | agreed | transcript 08.12, T9, T11; transcript 22.12, T3 |
 | FR-04 | A passenger without an account can refund a ticket through support or on their own through a separate refund form on the website: enters the ticket number and phone number. About 10% use the website form (client's estimate). Before 09.12 this said "only through support" | agreed | transcript 08.12, T12; PO transcript 09.12, T11 |
 | FR-05 | If the refund terms are not breached, the system itself moves the request from "cancellation request" to "cancelled" | agreed | transcript 08.12, T14 |
 | FR-06 | Refund terms are set on the carrier page and the trip page and are carried over into the ticket | agreed | transcript 08.12, T15 |
@@ -104,12 +104,13 @@ WBS agreed by Dmytro on 09.12.
 | FR-20 | Before confirming, the passenger sees whether the ticket can be refunded and the amount to be refunded: in the personal account or in the refund form on the website | agreed | PO transcript 09.12, T2, T11 |
 | FR-21 | A submitted cancellation request cannot be cancelled, the process is irreversible | agreed | PO transcript 09.12, T5 |
 | FR-22 | After the request, the passenger sees the status and the amount in the personal account | agreed | PO transcript 09.12, T6 |
-| BR-20 | After departure a refund is usually not possible. Exceptions: on the carrier's initiative or for objective reasons (illness, accident, etc.) | agreed | PO transcript 09.12, T4 |
+| BR-20 | After departure a refund is usually not possible. Exceptions: on the carrier's initiative or for objective reasons (illness, accident, etc.). If the passenger missed the trip because of illness and has a medical certificate (usually a hospital stay), 100% is refunded | agreed | PO transcript 09.12, T4; transcript 22.12, T1 |
 | FR-23 | All ticket operations (booking, refund, etc.) work in the time zone of the departure point; so do the refund limits (BR-07, BR-08) | agreed | AC review transcript 17.12, T1 |
 | FR-24 | Before confirming the request, the passenger sees a warning that it cannot be cancelled | agreed | AC review transcript 17.12, T2 |
 | FR-25 | In the personal account, the passenger sees all their tickets for the last 5 years | agreed | AC review transcript 17.12, T3 |
 | FR-26 | When an operator creates the request, the system checks the refund terms automatically | agreed | AC review transcript 17.12, T4 |
 | FR-27 | The operator finds the passenger's ticket in the admin panel by order ID, phone, email or full name | agreed | AC review transcript 17.12, T5 |
+| FR-28 | If the passenger missed the trip because of illness and has no certificate, Support may pass the case to the carrier as a request. The refund is not guaranteed to the passenger | agreed | transcript 22.12, T2 |
 
 > ⚠️ `[AI ASSUMPTION]` FR-17: grouping by full name is unreliable. Identical names of different people merge, and one passenger with two phones splits apart. Not critical for refunds, since each ticket is separate; for reconciliation and refund analytics (stage 5) this is an MDM task.
 > ✅ The AI assumption on FR-21 (a warning before confirming) was confirmed at the AC review on 17.12: it is now FR-24.
@@ -158,6 +159,7 @@ WBS agreed by Dmytro on 09.12.
 | `elicitation/2026-12-09_support_stuck_refunds.md` | 09.12 | Dmytro as Head of Support | operator filters, stuck refunds, reasons, support levels, General manager, 3-day threshold |
 | `elicitation/2026-12-09_po_meeting.md` | 09.12 | Dmytro as Product Owner | ticket = order, separate refunds, what the passenger sees, 1-hour limit, after departure, irreversibility, discounts, refund form on the website without an account |
 | `elicitation/2026-12-17_ac_review.md` | 17.12 | Dmytro as Product Owner | decisions on the AC validator's edits: time zone, warning, tickets for 5 years, automatic check of terms, ticket search by the operator, reason for the request |
+| `elicitation/2026-12-22_open_questions.md` | 22.12 | Dmytro as the client | refund because of illness with and without a certificate, the stop for the individual deadline |
 | `elicitation/2026-12-08_wbs_review.md` | 08.12–09.12 | Dmytro as client | T1–T8: trip cancellation, mechanism, 15%, statuses, timeframes. T9–T13: deadline, individual terms, without an account, "cancelled". T14–T21: automatic transition, terms in the ticket, costs, manual processing, monthly settlement. T22–T26: carrier curator, partners, transaction reversal |
 
 ## 11. Permissions matrix
@@ -203,9 +205,9 @@ WBS agreed by Dmytro on 09.12.
 | Q-26 | Who is the manager with access to transactions? | | Head of Support | closed: the "General manager" role |
 | Q-27 | After what period is a refund considered stuck? | | Product Owner | closed: BR-19 |
 | Q-28 | Is a "request through the website" for a passenger without an account a request to support or a self-service refund? | | Product Owner | closed: FR-04 changed |
-| Q-29 | A refund after departure for objective reasons: who decides and processes it, are documents needed? | EP-01 | Head of Support | open |
-| Q-30 | How much is refunded in such an exception: the standard minus 15% or something else? | EP-02 | Product Owner | open |
-| Q-31 | Are individual deadlines (24 and 48 hours) also counted from the boarding stop? | EP-01 | Carrier curator | open |
+| Q-29 | A refund after departure for objective reasons: who decides and processes it, are documents needed? | EP-01 | Head of Support | partly closed: illness is closed (BR-20, FR-28); documents for an accident and other reasons are not named |
+| Q-30 | How much is refunded in such an exception: the standard minus 15% or something else? | | Product Owner | closed: BR-20 (illness with a certificate, 100%) |
+| Q-31 | Are individual deadlines (24 and 48 hours) also counted from the boarding stop? | | Carrier curator | closed: BR-08 |
 | Q-32 | How does a passenger without an account find out the request status? | EP-03 | Head of Support | open |
 | Q-33 | What does a Level 1 operator see for a ticket: before the request, whether it can be refunded and what amount; after the request, its status and amount? Filters by status are described only for Level 2, FR-20 describes visibility only for the passenger | EP-01, EP-03 | Head of Support | open (from the EP-01 decomposition, stories C and F) |
 | Q-35 | Can a Level 1 operator create a request when the refund terms are breached? Who gives approval? FR-16 only says that without a breach no approval is needed | EP-01 | Head of Support | open (from the EP-01 decomposition, story G) |
